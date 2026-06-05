@@ -1,0 +1,38 @@
+{
+  "name": "certificacion-academica-blockchain",
+  "version": "1.0.0",
+  "description": "Sistema de Certificación Académica Blockchain para Universidades Bolivianas",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:preview": "cd frontend && npm run preview"
+  },
+  "keywords": [
+    "blockchain",
+    "ethereum",
+    "certificados",
+    "educación",
+    "smart-contracts",
+    "solidity",
+    "hardhat",
+    "react",
+    "web3"
+  ],
+  "author": "Sistema de Certificación Académica",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "hardhat": "^2.17.0",
+    "dotenv": "^16.0.3"
+  },
+  "dependencies": {
+    "ethers": "^6.7.1"
+  }
+}

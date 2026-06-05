@@ -1,0 +1,144 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                      EJECUTAR TODO CON UN CLIC                             ║
+║                  (Sin escribir comandos, sin complicaciones)               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+OPCIÓN 1: SCRIPT BATCH (MÁS FÁCIL) ⭐ RECOMENDADO
+════════════════════════════════════════════════════════════════════════════
+
+📁 Archivo: START.bat
+
+Pasos:
+  1. En la carpeta "Dustribuidos 6", busca el archivo "START.bat"
+  2. Haz DOBLE CLIC en él
+  3. Se abrirán 3 ventanas automáticamente:
+     - Blockchain (Hardhat Node)
+     - Deploy (Contrato)
+     - Frontend (Vite)
+  4. El navegador se abre automáticamente en http://localhost:5173
+  5. Solo tienes que conectar MetaMask y ¡listo!
+
+
+OPCIÓN 2: SCRIPT POWERSHELL
+════════════════════════════════════════════════════════════════════════════
+
+📁 Archivo: START.ps1
+
+Pasos:
+  1. Abre PowerShell como Administrador
+  2. Ve a la carpeta:
+     cd "C:\Users\byluz\Documents\Dustribuidos 6"
+  
+  3. Si es la primera vez, ejecuta esto:
+     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+  
+  4. Luego ejecuta:
+     .\START.ps1
+
+
+OPCIÓN 3: MANUAL (Sin script)
+════════════════════════════════════════════════════════════════════════════
+
+Si los scripts no funcionan, abre 3 terminales PowerShell en la carpeta
+"Dustribuidos 6" y ejecuta en cada una:
+
+Terminal 1:
+  npx hardhat node
+
+Terminal 2 (espera 5 seg):
+  npm run deploy:local
+
+Terminal 3 (espera 5 seg):
+  cd frontend
+  npm run dev
+
+Luego abre: http://localhost:5173
+
+
+¿QUÉ PASA DESPUÉS DE EJECUTAR?
+════════════════════════════════════════════════════════════════════════════
+
+✅ Se abren 3 ventanas PowerShell
+✅ Se abre el navegador en http://localhost:5173
+✅ Tu blockchain está corriendo en http://127.0.0.1:8545
+
+SOLO FALTA METAMASK:
+
+1. Abre MetaMask
+2. Click en "Networks"
+3. "Add a custom network"
+4. Llena así:
+   - Network: Localhost
+   - RPC URL: http://127.0.0.1:8545
+   - Chain ID: 31337
+   - Symbol: ETH
+5. Click Save
+
+6. En la app, haz click en "Conectar MetaMask"
+7. Selecciona la PRIMERA cuenta
+8. Click "Conectar"
+
+¡LISTO! Ahora puedes:
+  ✓ Emitir certificados
+  ✓ Verificar certificados
+  ✓ Revocar certificados
+
+
+SOLUCIÓN DE PROBLEMAS
+════════════════════════════════════════════════════════════════════════════
+
+P: El archivo .bat no hace nada
+R: Intenta con el .ps1 o abre las terminales manualmente (Opción 3)
+
+P: PowerShell dice "no se puede ejecutar scripts"
+R: Abre PowerShell como ADMINISTRADOR y ejecuta:
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+P: "Port 5173 already in use"
+R: Ya hay otra instancia de Vite corriendo. Cierra todas las PowerShell
+   y ejecuta el script de nuevo.
+
+P: "Cannot find hardhat"
+R: Abre PowerShell en la carpeta del proyecto (con Shift+Click Derecho)
+
+P: MetaMask no se conecta
+R: Asegúrate de que:
+   - Hardhat Node está corriendo (terminal 1)
+   - RPC URL es http://127.0.0.1:8545
+   - Chain ID es 31337
+   - Recarga la página (F5)
+
+
+ARCHIVO DE ESTRUCTURA
+════════════════════════════════════════════════════════════════════════════
+
+Dustribuidos 6/
+├── START.bat              ← HACES DOBLE CLIC AQUÍ ⭐
+├── START.ps1              ← O EJECUTAS ESTO
+├── .env                   ← Configurado automáticamente
+├── hardhat.config.js      ← Configuración
+├── contracts/
+│   └── CertificacionAcademica.sol
+├── scripts/
+│   └── deploy.js
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── components/
+│   │   │   ├── ManagementPanel.jsx
+│   │   │   └── VerificationPanel.jsx
+│   │   └── ...
+│   └── package.json
+└── ...
+
+
+RESUMEN
+════════════════════════════════════════════════════════════════════════════
+
+Opción más fácil:
+  → Haz doble clic en START.bat
+  → Espera a que se abran las ventanas
+  → Configura MetaMask (5 minutos)
+  → ¡A certificar!
+

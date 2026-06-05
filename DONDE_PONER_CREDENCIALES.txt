@@ -1,0 +1,234 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     DÓNDE PONER TUS CREDENCIALES                          ║
+║                         (Visual step-by-step)                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+ESTRUCTURA DE CARPETAS:
+════════════════════════════════════════════════════════════════════════════
+
+Dustribuidos 6/
+│
+├── .env                    ← AQUÍ PONES TUS APIs (archivo que crearás)
+├── .env.example            ← Referencia
+├── .env.template           ← Plantilla
+├── .gitignore              ← Protege .env automáticamente
+│
+├── package.json
+├── hardhat.config.js
+│
+├── contracts/
+│   └── CertificacionAcademica.sol
+│
+├── scripts/
+│   └── deploy.js
+│
+├── frontend/
+│   ├── src/
+│   │   └── App.jsx         ← Lee CONTRACT_ADDRESS desde .env
+│   └── package.json
+│
+└── docs/
+    └── ... documentación ...
+
+
+PASO 1: CREAR EL ARCHIVO .env
+════════════════════════════════════════════════════════════════════════════
+
+Abre Notepad (o tu editor favorito)
+
+Presiona Ctrl+N (nuevo archivo)
+
+Copia TODO esto:
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ VITE_CONTRACT_ADDRESS=0x...                                             │
+│                                                                          │
+│ SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/TU_API_KEY       │
+│ PRIVATE_KEY=TU_PRIVATE_KEY_SIN_0x_64_CARACTERES                        │
+└─────────────────────────────────────────────────────────────────────────┘
+
+Presiona Ctrl+Shift+S (Guardar Como)
+
+Llena así:
+  ┌─────────────────────────────────┐
+  │ Nombre: .env                    │  ← Sin extensión
+  │ Tipo: Todos los archivos (*.*) │
+  │ Ubicación: Dustribuidos 6/      │
+  │ Botón: Guardar                  │
+  └─────────────────────────────────┘
+
+
+PASO 2: RELLENAR LAS CREDENCIALES
+════════════════════════════════════════════════════════════════════════════
+
+El archivo .env debe verse así después de rellenarlo:
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ # Después de ejecutar npm run deploy:sepolia, obtiene esta dirección    │
+│ VITE_CONTRACT_ADDRESS=0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0       │
+│                                                                          │
+│ # Obtenido de Alchemy o Infura (incluye la URL completa)               │
+│ SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/nqE1OvUgW7...    │
+│                                                                          │
+│ # De MetaMask (Account Details → Show Private Key)                     │
+│ PRIVATE_KEY=434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7...     │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+PASO 3: DÓNDE OBTENER CADA VALOR
+════════════════════════════════════════════════════════════════════════════
+
+A) SEPOLIA_RPC_URL
+   ───────────────────────────────────────────────────────────────────
+   
+   OPCIÓN 1: ALCHEMY
+   
+   ┌─ Visita: https://www.alchemy.com/
+   ├─ Crea cuenta (gratis)
+   ├─ Click: Create App
+   ├─ Network: Ethereum
+   ├─ Chain: Sepolia
+   ├─ Click: Create
+   ├─ Click: View Details (o Networks → Ethereum → Sepolia)
+   ├─ Copia la URL bajo "HTTPS"
+   │  
+   │  Ej: https://eth-sepolia.g.alchemy.com/v2/nqE1OvUgW7_JlFA_-RRul
+   │
+   └─ Pega TODA la URL en .env después de SEPOLIA_RPC_URL=
+   
+   
+   OPCIÓN 2: INFURA
+   
+   ┌─ Visita: https://infura.io/
+   ├─ Crea cuenta (gratis)
+   ├─ Crea proyecto → Sepolia
+   ├─ Copia el "PROJECT ID"
+   │
+   │  Ej: 1234567890abcdef
+   │
+   ├─ Forma la URL: https://sepolia.infura.io/v3/[PROJECT_ID]
+   │
+   │  Ej: https://sepolia.infura.io/v3/1234567890abcdef
+   │
+   └─ Pega TODA la URL en .env
+
+
+B) PRIVATE_KEY
+   ───────────────────────────────────────────────────────────────────
+   
+   ┌─ Abre MetaMask en tu navegador
+   ├─ Haz click en ícono de cuenta (arriba derecha)
+   ├─ Click: Account Details
+   ├─ Click: Show private key
+   ├─ Escribe tu contraseña
+   ├─ Verás algo como:
+   │
+   │  434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea6eb58dc4
+   │
+   ├─ Copia sin el "0x" al inicio (si aparece)
+   │
+   │  ✓ 434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea6eb58dc4
+   │  ✗ 0x434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea6eb58dc4
+   │
+   └─ Pega en .env después de PRIVATE_KEY=
+
+
+C) VITE_CONTRACT_ADDRESS
+   ───────────────────────────────────────────────────────────────────
+   
+   ┌─ Ejecuta primero: npm run deploy:sepolia
+   ├─ Espera a que termine
+   ├─ Verás en la terminal:
+   │
+   │  ============================================================
+   │  CONTRATO DESPLEGADO EXITOSAMENTE
+   │  ============================================================
+   │
+   │  Dirección del contrato: 0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0
+   │
+   ├─ Copia: 0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0
+   ├─ Pega en .env después de VITE_CONTRACT_ADDRESS=
+   │
+   │  VITE_CONTRACT_ADDRESS=0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0
+   │
+   └─ Guarda el archivo
+
+
+PASO 4: VERIFICAR QUE ESTÁ CORRECTO
+════════════════════════════════════════════════════════════════════════════
+
+Abre el archivo .env y verifica:
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ ✓ VITE_CONTRACT_ADDRESS comienza con "0x" (64 caracteres hex)          │
+│ ✓ SEPOLIA_RPC_URL comienza con "https://eth-sepolia..."                │
+│   o "https://sepolia.infura.io..."                                      │
+│ ✓ PRIVATE_KEY tiene 64 caracteres hexadecimales (0-9, a-f)             │
+│ ✓ No hay espacios en blanco extra                                       │
+│ ✓ Cada línea es: VARIABLE=valor (sin espacios alrededor del =)         │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+EJEMPLO FINAL COMPLETO:
+════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│ VITE_CONTRACT_ADDRESS=0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0       │
+│                                                                          │
+│ SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/nqE1OvUgW7_      │
+│ PRIVATE_KEY=434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea  │
+└─────────────────────────────────────────────────────────────────────────┘
+
+
+AHORA SÍ, LISTO PARA EJECUTAR:
+════════════════════════════════════════════════════════════════════════════
+
+En PowerShell (en la carpeta del proyecto):
+
+  # Si no instalaste todavía:
+  npm install
+  cd frontend && npm install && cd ..
+
+  # Desplegar:
+  npm run deploy:sepolia
+
+  # Iniciar frontend:
+  cd frontend
+  npm run dev
+
+  # Abre http://localhost:5173
+
+
+SI VES ERRORES:
+════════════════════════════════════════════════════════════════════════════
+
+"Error: SEPOLIA_RPC_URL is not set"
+→ El archivo .env no está en la carpeta correcta (debe estar en Dustribuidos 6/)
+→ O la variable SEPOLIA_RPC_URL no tiene valor
+
+"Error: Invalid private key length"
+→ La clave privada no tiene 64 caracteres
+→ Verifica que hayas copiado correctamente desde MetaMask
+
+"Error: insufficient funds"
+→ Tu billetera no tiene Sepolia ETH
+→ Ve a https://sepoliafaucet.com/ y obtén ETH gratis
+
+"Error: Contract not found"
+→ El contrato aún no fue desplegado
+→ Ejecuta primero: npm run deploy:sepolia
+
+
+RESUMEN:
+════════════════════════════════════════════════════════════════════════════
+
+1. Crea .env en la carpeta raíz (mismo nivel que package.json)
+2. Rellena: SEPOLIA_RPC_URL (de Alchemy/Infura)
+3. Rellena: PRIVATE_KEY (de MetaMask)
+4. Ejecuta: npm run deploy:sepolia
+5. Copia la dirección del contrato
+6. Rellena: VITE_CONTRACT_ADDRESS
+7. Ejecuta: cd frontend && npm run dev
+8. ¡Listo! Tu blockchain funciona en Sepolia
+

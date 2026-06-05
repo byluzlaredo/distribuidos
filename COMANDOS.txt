@@ -1,0 +1,222 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  COMANDOS EXACTOS PARA SEPOLIA                             ║
+║               (Copia y pega línea por línea en PowerShell)                 ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+PASO 1: ABRE PowerShell EN LA CARPETA DEL PROYECTO
+═════════════════════════════════════════════════════════════════════════════
+
+En la carpeta "Dustribuidos 6", presiona:
+  Shift + Click Derecho → "Abrir PowerShell aquí"
+
+O manualmente:
+  cd "C:\Users\[TuUsuario]\Documents\Dustribuidos 6"
+
+
+PASO 2: CREAR ARCHIVO .env
+═════════════════════════════════════════════════════════════════════════════
+
+Copia y pega ESTO en PowerShell:
+
+  New-Item -Path ".env" -ItemType File -Value "VITE_CONTRACT_ADDRESS=0x...
+
+SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/TU_API_AQUI
+PRIVATE_KEY=TU_PRIVATE_KEY_AQUI"
+
+O más fácil, abre Notepad:
+  notepad .env
+
+Pega esto en el Notepad:
+  VITE_CONTRACT_ADDRESS=0x...
+  
+  SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/nqE1OvUgW7_JlFA_-RRul
+  PRIVATE_KEY=434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea6eb58dc4
+
+Reemplaza nqE1OvUgW7_JlFA_-RRul con tu API Key
+Reemplaza 434c2ef... con tu Private Key
+Guarda como .env
+
+
+PASO 3: INSTALAR DEPENDENCIAS
+═════════════════════════════════════════════════════════════════════════════
+
+En PowerShell, ejecuta:
+
+  npm install
+
+Espera a que termine (puede tardar 2-3 minutos).
+
+Luego:
+
+  cd frontend
+  npm install
+  cd ..
+
+Espera de nuevo.
+
+
+PASO 4: COMPILAR EL CONTRATO
+═════════════════════════════════════════════════════════════════════════════
+
+Ejecuta:
+
+  npm run compile
+
+Deberías ver:
+  ✓ Compilada 1 contract
+
+Si hay errores, verifica que Solidity 0.8.19 esté instalado.
+
+
+PASO 5: DESPLEGAR A SEPOLIA
+═════════════════════════════════════════════════════════════════════════════
+
+Ejecuta:
+
+  npm run deploy:sepolia
+
+IMPORTANTE: Espera a que termine. Verás algo como:
+
+  ============================================================
+  CONTRATO DESPLEGADO EXITOSAMENTE
+  ============================================================
+  
+  Dirección del contrato: 0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0
+  Red: sepolia
+
+COPIA LA DIRECCIÓN (0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0)
+
+
+PASO 6: ACTUALIZAR .env CON LA DIRECCIÓN
+═════════════════════════════════════════════════════════════════════════════
+
+Abre el archivo .env que creaste en el PASO 2:
+
+  notepad .env
+
+Cambio esto:
+
+  VITE_CONTRACT_ADDRESS=0x...
+
+Por esto (con LA DIRECCIÓN QUE COPIASTE):
+
+  VITE_CONTRACT_ADDRESS=0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0
+
+Guarda el archivo.
+
+
+PASO 7: INICIAR EL FRONTEND
+═════════════════════════════════════════════════════════════════════════════
+
+En PowerShell, ejecuta:
+
+  cd frontend
+  npm run dev
+
+Verás algo como:
+
+  VITE v4.3.9  ready in 234 ms
+  
+  ➜  Local:   http://localhost:5173/
+
+Abre http://localhost:5173 en tu navegador.
+
+
+PASO 8: CONFIGURAR METAMASK
+═════════════════════════════════════════════════════════════════════════════
+
+En el navegador:
+
+  1. Click en MetaMask
+  2. Selecciona red "Sepolia"
+  3. Asegúrate de tener Sepolia ETH (consigue en sepoliafaucet.com)
+  4. Haz click en "Conectar MetaMask" en la app
+
+
+═════════════════════════════════════════════════════════════════════════════
+RESUMEN DE COMANDOS (copy-paste directo)
+═════════════════════════════════════════════════════════════════════════════
+
+npm install
+cd frontend
+npm install
+cd ..
+npm run compile
+npm run deploy:sepolia
+
+# (Espera a que termine, copia la dirección del contrato)
+# (Actualiza VITE_CONTRACT_ADDRESS en .env)
+
+cd frontend
+npm run dev
+
+
+═════════════════════════════════════════════════════════════════════════════
+SI ALGO FALLA
+═════════════════════════════════════════════════════════════════════════════
+
+Error: SEPOLIA_RPC_URL is not set
+  → Abre .env y verifica que SEPOLIA_RPC_URL tenga un valor real
+
+Error: Private key invalid
+  → Abre .env y verifica que PRIVATE_KEY tenga 64 caracteres hexadecimales
+
+Error: Insufficient funds
+  → Consigue Sepolia ETH gratis en sepoliafaucet.com
+  → Tu dirección pública (0x...) debe estar registrada
+
+Error: Contract address not found
+  → Ejecuta primero: npm run deploy:sepolia
+  → Copia la dirección que te devuelva
+  → Actualiza VITE_CONTRACT_ADDRESS en .env
+
+Error: MetaMask no conecta
+  → Instala MetaMask: https://metamask.io/
+  → Asegúrate de estar en red Sepolia
+  → Recarga la página (F5)
+
+
+═════════════════════════════════════════════════════════════════════════════
+ARCHIVOS IMPORTANTES
+═════════════════════════════════════════════════════════════════════════════
+
+.env                   ← Tus credenciales (NO subir a GitHub)
+hardhat.config.js      ← Configuración de Hardhat (ya configurado)
+contracts/             ← Smart Contracts
+frontend/              ← Aplicación React
+scripts/deploy.js      ← Script de despliegue
+
+
+═════════════════════════════════════════════════════════════════════════════
+VERIFICAR QUE TODO FUNCIONA
+═════════════════════════════════════════════════════════════════════════════
+
+1. ¿El frontend abre en http://localhost:5173?
+   → ✓ Correcto
+
+2. ¿Puedes conectar MetaMask?
+   → ✓ Correcto (botón "Conectar MetaMask" clickeable)
+
+3. ¿Aparece tu dirección de billetera?
+   → ✓ Correcto (0xf39Fd6e51aad88F92B413F48...)
+
+4. ¿Ves "✓ Emisor Autorizado"?
+   → ✓ Correcto (tu cuenta es la propietaria del contrato)
+
+5. ¿Puedes emitir un certificado?
+   → ✓ Correcto (Panel "Gestión Universitaria" funciona)
+
+6. ¿Puedes verificar un certificado?
+   → ✓ Correcto (Panel "Verificación Pública" funciona)
+
+Si todos estos pasos funcionan, ¡tu blockchain está completamente operativa!
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+¿Preguntas? Lee:
+  → SETUP.md (instrucciones detalladas)
+  → README.md (documentación completa)
+  → docs/SISTEMAS_DISTRIBUIDOS.md (conceptos teóricos)
+

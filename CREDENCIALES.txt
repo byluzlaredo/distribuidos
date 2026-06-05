@@ -1,0 +1,133 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║           INSTRUCCIONES SUPER SIMPLES - DÓNDE PONER TUS APIS              ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PASO 1: CREAR ARCHIVO .env
+═════════════════════════════════════════════════════════════════════════════
+
+Abre un editor de texto (Notepad, VSCode, etc.)
+Copia TODO esto exactamente:
+
+─────────────────────────────────────────────────────────────────────────────
+VITE_CONTRACT_ADDRESS=0x...
+
+SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/nqE1OvUgW7_JlFA_-RRul
+PRIVATE_KEY=434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea6eb58dc4
+─────────────────────────────────────────────────────────────────────────────
+
+Guarda el archivo como ".env" (sin extensión, en la misma carpeta que package.json)
+
+
+PASO 2: REEMPLAZAR CON TUS CREDENCIALES
+═════════════════════════════════════════════════════════════════════════════
+
+A. SEPOLIA_RPC_URL (obtén de Alchemy o Infura)
+   
+   ALCHEMY:
+   ────────
+   1. Ve a https://www.alchemy.com/
+   2. Crea/Inicia sesión
+   3. Crea app en Sepolia
+   4. Copia la URL completa (empieza con https://eth-sepolia...)
+   5. Reemplaza en .env:
+   
+      SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/TU_API_KEY_AQUI
+
+   
+   INFURA:
+   ────────
+   1. Ve a https://infura.io/
+   2. Crea/Inicia sesión
+   3. Crea proyecto en Sepolia
+   4. Copia el Project ID
+   5. Reemplaza en .env:
+   
+      SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/TU_PROJECT_ID_AQUI
+
+
+B. PRIVATE_KEY (de tu billetera MetaMask)
+   
+   1. Abre MetaMask
+   2. Click en ícono de cuenta (arriba derecha)
+   3. Account details
+   4. Show private key
+   5. Copia (sin el "0x" al inicio)
+   6. Reemplaza en .env:
+   
+      PRIVATE_KEY=tu_clave_privada_aqui_64_caracteres
+
+
+C. VITE_CONTRACT_ADDRESS (después de desplegar)
+   
+   1. Ejecuta: npm run deploy:sepolia
+   2. Busca en la terminal: "Dirección del contrato: 0x..."
+   3. Copia esa dirección (empieza con 0x)
+   4. Reemplaza en .env:
+   
+      VITE_CONTRACT_ADDRESS=0x1234567890abcdef...
+
+
+EJEMPLO FINAL (con valores reales):
+═════════════════════════════════════════════════════════════════════════════
+
+VITE_CONTRACT_ADDRESS=0x5FbDB2315678afccb333f8432F3C15FA8c0d4Ck0
+
+SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/nqE1OvUgW7_JlFA_-RRul
+PRIVATE_KEY=434c2ef066f7b1ee059797ffdec0bb76989342ebcef50440d7dca0ea6eb58dc4
+
+
+ESTRUCTURA DE CARPETAS:
+═════════════════════════════════════════════════════════════════════════════
+
+Dustribuidos 6/
+├── .env                     ← AQUÍ PONES TUS CREDENCIALES (Lo que acabas de crear)
+├── package.json
+├── hardhat.config.js
+├── README.md
+├── SETUP.md
+└── ... otros archivos ...
+
+
+CHECKLIST:
+═════════════════════════════════════════════════════════════════════════════
+
+☐ Archivo .env creado en la carpeta raíz (misma que package.json)
+☐ SEPOLIA_RPC_URL tiene tu API de Alchemy o Infura
+☐ PRIVATE_KEY tiene tu clave privada (sin "0x" al inicio, 64 caracteres)
+☐ Billetera MetaMask tiene Sepolia ETH (consigue gratis en sepoliafaucet.com)
+☐ Ejecuta: npm run deploy:sepolia
+☐ Copia la dirección del contrato
+☐ Actualiza VITE_CONTRACT_ADDRESS en .env
+☐ Ejecuta: cd frontend && npm run dev
+
+
+COMANDOS RÁPIDOS:
+═════════════════════════════════════════════════════════════════════════════
+
+Instalar todo:
+  npm install && cd frontend && npm install && cd ..
+
+Desplegar a Sepolia:
+  npm run deploy:sepolia
+
+Iniciar frontend:
+  cd frontend && npm run dev
+
+
+⚠️ SEGURIDAD:
+═════════════════════════════════════════════════════════════════════════════
+
+✓ El archivo .env NUNCA se sube a GitHub
+✓ El .gitignore ya lo protege automáticamente
+✓ Tus credenciales están SOLO en tu computadora
+✓ No uses cuentas con fondos reales, usa testnet (Sepolia)
+
+
+SOPORTE RÁPIDO:
+═════════════════════════════════════════════════════════════════════════════
+
+Si necesitas más ayuda, ve a:
+  → SETUP.md (guía completa)
+  → QUICK_START.md (inicio rápido)
+  → README.md (documentación principal)
+
